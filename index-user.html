@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DonasiYuk - Platform Donasi Digital</title>
+  <link rel="icon" href="assets/user/campaign/hand-holding-heart-solid.svg">
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* CSS yang sama seperti sebelumnya */
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-secondary: #f8fafc;
+      --color-bg-hover: rgba(16, 185, 129, 0.1);
+      --color-text: #1e293b;
+      --color-text-light: #64748b;
+      --color-accent: #10b981;
+      --color-accent-hover: #059669;
+      --color-accent-light: rgba(16, 185, 129, 0.1);
+      --color-footer: #334155;
+      --color-border: #e2e8f0;
+      --transition: all 0.3s ease;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --border-radius: 12px;
+      --border-radius-sm: 8px;
+
+      /* Warna untuk kategori */
+      --color-education: #3b82f6;
+      --color-health: #ef4444;
+      --color-environment: #10b981;
+      --color-disaster: #f59e0b;
+      --color-humanity: #8b5cf6;
+      --color-infrastructure: #06b6d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg-secondary);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .navbar-logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar-logo i {
+      font-size: 22px;
+    }
+
+    .navbar-menu {
+      display: flex;
+      gap: 4px;
+    }
+
+    .navbar-menu a {
+      color: var(--color-text);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: var(--border-radius-sm);
+      font-weight: 500;
+      font-size: 15px;
+      position: relative;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar-menu a i {
+      font-size: 14px;
+    }
+
+    .navbar-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: var(--color-accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-menu a:hover {
+      background-color: var(--color-bg-hover);
+      color: var(--color-accent);
+    }
+
+    .navbar-menu a:hover::after,
+    .navbar-menu a.active::after {
+      transform: scaleX(1);
+    }
+
+    .navbar-menu a.active {
+      background-color: var(--color-bg-hover);
+      color: var(--color-accent);
+    }
+
+    .navbar-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+      box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .navbar-profile span {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--border-radius-sm);
+      transition: var(--transition);
+      gap: 4px;
+    }
+
+    .hamburger:hover {
+      background-color: var(--color-bg-hover);
+    }
+
+    .hamburger div {
+      width: 26px;
+      height: 3px;
+      background-color: var(--color-text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger div:nth-child(1) {
+      transform-origin: top left;
+    }
+
+    .hamburger div:nth-child(3) {
+      transform-origin: bottom left;
+    }
+
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Mobile Menu */
+    @media screen and (max-width: 768px) {
+      .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--color-bg);
+        flex-direction: column;
+        padding: 12px 0;
+        gap: 0;
+        box-shadow: var(--shadow-lg);
+        animation: slideDown 0.3s ease forwards;
+        border-top: 1px solid var(--color-border);
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .navbar-menu.show {
+        display: flex;
+      }
+
+      .navbar-menu a {
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+      }
+
+      .navbar-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .navbar-profile span {
+        display: none;
+      }
+    }
+
+    /* Center all sections */
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .donation-section {
+      margin-top: 60px;
+      width: 100%;
+    }
+
+    /* Center section headers */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-text);
+      position: relative;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .view-all {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .view-all:hover {
+      color: var(--color-accent-hover);
+      gap: 8px;
+    }
+
+    /* Center donation cards */
+    .donation-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      width: 100%;
+      justify-items: center;
+    }
+
+    /* Card Styles */
+    .donation-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      border: 1px solid var(--color-border);
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .donation-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .donation-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .donation-card:hover .donation-img {
+      transform: scale(1.05);
+    }
+
+    .donation-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-grow: 1;
+    }
+
+    .donation-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text);
+      line-height: 1.4;
+    }
+
+    .progress-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--color-text-light);
+    }
+
+    .progress-info span {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      transition: width 0.4s ease;
+      border-radius: 4px;
+    }
+
+    .donation-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .org {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--color-text);
+    }
+
+    .org img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .donate-btn {
+      background: var(--color-accent);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--border-radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .donate-btn:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Category badge */
+    .category-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    /* Category filter */
+    .category-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .category-filter {
+      padding: 8px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      background: white;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .category-filter:hover {
+      background: var(--color-bg-hover);
+      border-color: var(--color-accent);
+    }
+
+    .category-filter.active {
+      background: var(--color-accent);
+      color: white;
+      border-color: var(--color-accent);
+    }
+
+    /* Center category cards */
+    .category-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      border: 1px solid var(--color-border);
+      text-align: center;
+      padding: 24px;
+      height: 100%;
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      background: var(--color-accent-light);
+    }
+
+    .category-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--color-accent-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--color-accent);
+      font-size: 24px;
+    }
+
+    .category-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--color-text);
+    }
+
+    .category-card p {
+      font-size: 14px;
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    /* Hero Carousel */
+    .carousel-container {
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      height: 500px;
+      overflow: hidden;
+      margin: 24px auto;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      height: 100%;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      color: white;
+      padding: 40px;
+      padding-top: 80px;
+      text-align: left;
+    }
+
+    .slide-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .slide-content p {
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+      max-width: 600px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-donate {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-accent);
+      color: white;
+      padding: 14px 28px;
+      border-radius: var(--border-radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-donate:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 20px;
+      z-index: 10;
+    }
+
+    .carousel-control {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .carousel-control:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .indicator.active {
+      background: white;
+      transform: scale(1.2);
+    }
+
+    /* Responsive adjustments */
+    @media screen and (max-width: 768px) {
+      .carousel {
+        height: 400px;
+      }
+
+      .slide-content {
+        padding: 24px;
+        padding-top: 60px;
+      }
+
+      .slide-content h2 {
+        font-size: 1.8rem;
+      }
+
+      .slide-content p {
+        font-size: 1rem;
+      }
+
+      .carousel-control {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .carousel {
+        height: 300px;
+      }
+
+      .slide-content {
+        padding: 16px;
+        padding-top: 40px;
+      }
+
+      .slide-content h2 {
+        font-size: 1.5rem;
+      }
+
+      .slide-content p {
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+      }
+
+      .btn-donate {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+    }
+
+    /* About */
+    .about-section {
+      padding: 80px 20px;
+      background-color: #f9f9f9;
+    }
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-container h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.5em;
+      color: #333;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .about-text h3 {
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about-image img {
+      max-width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-content {
+        flex-direction: column;
+      }
+    }
+
+    /* Contact */
+    .contact-section {
+      padding: 80px 20px;
+      background-color: #fff;
+    }
+
+    .contact-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2em;
+      color: #333;
+    }
+
+    .contact-subtitle {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #666;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-accent);
+      outline: none;
+    }
+
+    .submit-btn {
+      padding: 15px 30px;
+      background-color: var(--color-accent);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    /* Form validation styles */
+    .form-group.error input,
+    .form-group.error textarea {
+      border-color: #e74c3c;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      font-size: 0.9em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-group.error .error-message {
+      display: block;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 80px 20px;
+      background-color: #f9f9f9;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-container h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2em;
+      color: #333;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px;
+      text-align: left;
+      background-color: #fff;
+      border: none;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-question:hover {
+      background-color: #f0f0f0;
+    }
+
+    .faq-question::after {
+      content: '+';
+      font-size: 1em;
+    }
+
+    .faq-question.active::after {
+      content: '-';
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      background-color: #fff;
+    }
+
+    .faq-answer.open {
+      padding: 20px;
+      max-height: 500px;
+    }
+
+    .faq-answer p {
+      margin: 0;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--color-footer);
+      color: white;
+      padding: 60px 0 30px;
+      margin-top: 80px;
+    }
+
+    /* Center footer content */
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-column {
+      text-align: center;
+    }
+
+    .footer-column h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      background: var(--color-accent);
+    }
+
+    .footer-column p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--color-accent);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Scroll to top button */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--color-accent);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .scroll-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-top:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Animation for cards */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .donation-card,
+    .category-card {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    .donation-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .donation-card:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .donation-card:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .donation-card:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+
+    .donation-card:nth-child(6) {
+      animation-delay: 0.5s;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      width: 90%;
+      max-width: 500px;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--color-text-light);
+    }
+
+    .close-modal:hover {
+      color: var(--color-text);
+    }
+
+    .modal-title {
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      color: var(--color-text);
+    }
+
+    .donation-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .amount-option {
+      padding: 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .amount-option:hover {
+      border-color: var(--color-accent);
+    }
+
+    .amount-option.selected {
+      background-color: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .custom-amount {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 20px;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      cursor: pointer;
+    }
+
+    .payment-method.selected {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-light);
+    }
+
+    .payment-method img {
+      width: 40px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .modal-donate-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: var(--color-accent);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-donate-btn:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .success-message i {
+      font-size: 48px;
+      color: var(--color-accent);
+      margin-bottom: 15px;
+    }
+
+    /* Style untuk pesan tidak ada campaign - versi sederhana */
+    .no-campaign-message {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin: 20px 0;
+      grid-column: 1 / -1;
+      /* Agar memenuhi seluruh lebar grid */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .no-campaign-message h3 {
+      font-size: 24px;
+      color: var(--color-text);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .no-campaign-message p {
+      color: var(--color-text-light);
+      margin-bottom: 24px;
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    .btn-create-campaign {
+      background: var(--color-accent);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--border-radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn-create-campaign:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <i class="fas fa-hand-holding-heart"></i>
+      DonasiYuk
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="navbar-menu" id="navbarMenu">
+      <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="#semua-campaign"><i class="fas fa-list"></i> Semua Campaign</a>
+      <a href="pengajuanDonasi.html"><i class="fas fa-plus-circle"></i> Pengajuan Donasi</a>
+      <a href="#" onclick="logout(); return false;" style="color: var(--color-text);"><i
+          class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+    <div class="navbar-profile">
+      <div class="user-avatar" id="user-initials">DN</div>
+      <span id="nama-user">Daffi</span>
+    </div>
+  </nav>
+
+  <!-- Hero Carousel -->
+  <section class="carousel-container">
+    <div class="carousel" id="carousel">
+      <div class="carousel-inner" id="carouselInner">
+        <!-- Slide 1 -->
+        <div class="carousel-slide">
+          <img src="assets/user/carousel/1.png" alt="Bantu Pendidikan Anak Indonesia">
+          <div class="slide-content">
+            <h2>Bantu Pendidikan Anak Indonesia</h2>
+            <p>Bersama kita wujudkan masa depan yang lebih cerah untuk anak-anak Indonesia dengan memberikan akses
+              pendidikan yang layak.</p>
+            <a href="#" class="btn-donate" data-campaign="Bantu Pendidikan Anak Indonesia">
+              <i class="fas fa-heart"></i>
+              Donasi Sekarang
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+          <img src="assets/user/carousel/banjirbali.png" alt="Bantu Korban Banjir Bali">
+          <div class="slide-content">
+            <h2>Bantu Korban Banjir Bali</h2>
+            <p>Ribuan keluarga terdampak banjir di Bali membutuhkan bantuan Anda. Mari berikan dukungan untuk pemulihan
+              mereka.</p>
+            <a href="#" class="btn-donate" data-campaign="Bantu Korban Banjir Bali">
+              <i class="fas fa-heart"></i>
+              Donasi Sekarang
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+          <img src="assets/user/carousel/anakpanti.png" alt="Dukung Anak Panti Asuhan">
+          <div class="slide-content">
+            <h2>Dukung Anak Panti Asuhan</h2>
+            <p>Berikan kasih sayang dan dukungan untuk anak-anak panti asuhan agar mereka dapat tumbuh dengan bahagia
+              dan berprestasi.</p>
+            <a href="#" class="btn-donate" data-campaign="Dukung Anak Panti Asuhan">
+              <i class="fas fa-heart"></i>
+              Donasi Sekarang
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="carousel-controls">
+        <button class="carousel-control" id="prevBtn">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-control" id="nextBtn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Indicators -->
+      <div class="carousel-indicators" id="indicators">
+        <!-- Indicators will be generated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about-us" class="about-section">
+    <div class="about-container">
+      <h2>Tentang DonasiYuk</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>DonasiYuk adalah platform donasi digital terpercaya yang menghubungkan para dermawan dengan mereka yang
+            membutuhkan bantuan. Kami berkomitmen untuk menciptakan dampak sosial yang positif melalui kemudahan
+            berdonasi secara online.</p>
+          <p>Dengan teknologi yang aman dan transparan, kami memastikan setiap donasi Anda sampai kepada yang
+            membutuhkan dengan tepat sasaran.</p>
+          <h3>Misi Kami</h3>
+          <p>Membangun budaya berbagi yang mudah, transparan, dan berdampak nyata bagi masyarakat Indonesia yang
+            membutuhkan.</p>
+        </div>
+        <div class="about-image">
+          <img
+            src="assets/user/foto-donasi.jpg"
+            alt="Tim DonasiYuk">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Kategori Favorit -->
+  <section class="section-container donation-section">
+    <div class="section-header">
+      <h2 class="section-title">Campaign Favorit</h2>
+      <a href="#" class="view-all">
+        Lihat Semua
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="donation-container">
+      <!-- Card 1 - Pendidikan -->
+      <div class="donation-card" data-category="education">
+        <img
+          src="assets/user/campaign/anakpanti.png"
+          alt="Bersama #bentukNYATA, Jadilah Kakak Asuh untuk Mereka!" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-education);">Pendidikan</span>
+          <h3>Bersama #bentukNYATA, Jadilah Kakak Asuh untuk Mereka!</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 24.153.000</span> terkumpul dari <span>Rp 54.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 45%; background-color: var(--color-education);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="KamiiCode">
+              <span>KamiiCode</span>
+            </div>
+            <button class="donate-btn" data-campaign="Bersama #bentukNYATA, Jadilah Kakak Asuh untuk Mereka!">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 - Pendidikan -->
+      <div class="donation-card" data-category="education">
+        <img
+          src="assets/user/campaign/3.png"
+          alt="Buka Jendela Masa Depan Anak Indonesia" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-education);">Pendidikan</span>
+          <h3>Buka Jendela Masa Depan Anak Indonesia</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 28.121.571</span> terkumpul dari <span>Rp 200.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 14%; background-color: var(--color-education);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="DREPPRESSS">
+              <span>DREPPRESSS</span>
+            </div>
+            <button class="donate-btn" data-campaign="Buka Jendela Masa Depan Anak Indonesia">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 - Bencana Alam -->
+      <div class="donation-card" data-category="disaster">
+        <img
+          src="assets/user/campaign/banjirbali1.png"
+          alt="Setelah Banjir, Saatnya Pulihkan Harapan" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-disaster);">Bencana Alam</span>
+          <h3>Setelah Banjir, Saatnya Pulihkan Harapan</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 289.201.246</span> terkumpul dari <span>Rp 500.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 58%; background-color: var(--color-disaster);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="DesainCoding.id">
+              <span>DesainCoding.id</span>
+            </div>
+            <button class="donate-btn" data-campaign="Setelah Banjir, Saatnya Pulihkan Harapan">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Semua Campaign -->
+  <section class="section-container donation-section" id="semua-campaign">
+    <div class="section-header">
+      <h2 class="section-title">Semua Campaign</h2>
+      <a href="#" class="view-all">
+        Lihat Semua
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="category-filters" id="categoryFilters">
+      <button class="category-filter active" data-category="all">Semua</button>
+      <button class="category-filter" data-category="education">Pendidikan</button>
+      <button class="category-filter" data-category="health">Kesehatan</button>
+      <button class="category-filter" data-category="disaster">Bencana Alam</button>
+      <button class="category-filter" data-category="humanity">Kemanusiaan</button>
+      <button class="category-filter" data-category="infrastructure">Infrastruktur</button>
+    </div>
+
+    <div class="donation-container">
+      <!-- Campaign 1 - Pendidikan -->
+      <div class="donation-card" data-category="education">
+        <img
+          src="assets/user/campaign/anakpanti.png"
+          alt="Bantu Anak Yatim Meraih Pendidikan" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-education);">Pendidikan</span>
+          <h3>Bantu Anak Yatim Meraih Pendidikan</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 37.500.000</span> terkumpul dari <span>Rp 50.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 75%; background-color: var(--color-education);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="Yayasan Peduli">
+              <span>Yayasan Peduli</span>
+            </div>
+            <button class="donate-btn" data-campaign="Bantu Anak Yatim Meraih Pendidikan">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 2 - Kemanusiaan -->
+      <div class="donation-card" data-category="humanity">
+        <img
+          src="assets/user/campaign/anakpanti.png"
+          alt="Dukung Panti Asuhan Bahagia" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-humanity);">Kemanusiaan</span>
+          <h3>Dukung Panti Asuhan Bahagia</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 20.000.000</span> terkumpul dari <span>Rp 50.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 40%; background-color: var(--color-humanity);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="Sahabat Anak">
+              <span>Sahabat Anak</span>
+            </div>
+            <button class="donate-btn" data-campaign="Dukung Panti Asuhan Bahagia">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign Kesehatan - Tidak ada campaign -->
+      <div class="donation-card no-campaign-message" data-category="health" style="display: none;">
+        <h3>Belum Ada Campaign Kesehatan</h3>
+        <p>Maaf, saat ini belum ada campaign aktif dalam kategori Kesehatan. Mari bersama-sama membantu mereka yang
+          membutuhkan perawatan medis.</p>
+        <a href="pengajuanDonasi.html" class="btn-create-campaign">
+          <i class="fas fa-plus-circle"></i>
+          Ajukan Campaign Kesehatan
+        </a>
+      </div>
+
+      <!-- Campaign 3 - Infrastruktur -->
+      <div class="donation-card" data-category="infrastructure">
+        <img
+          src="assets/user/campaign/masjid.jpg"
+          alt="Pembangunan Masjid Al-Hidayah" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-infrastructure);">Infrastruktur</span>
+          <h3>Pembangunan Masjid Al-Hidayah</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 120.000.000</span> terkumpul dari <span>Rp 200.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 60%; background-color: var(--color-infrastructure);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="Masjid Al-Hidayah">
+              <span>Masjid Al-Hidayah</span>
+            </div>
+            <button class="donate-btn" data-campaign="Pembangunan Masjid Al-Hidayah">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 4 - Bencana Alam -->
+      <div class="donation-card" data-category="disaster">
+        <img
+          src="assets/user/campaign/banjirbali1.png"
+          alt="Bantuan Darurat Bencana Alam" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-disaster);">Bencana Alam</span>
+          <h3>Bantuan Darurat Bencana Alam</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 450.000.000</span> terkumpul dari <span>Rp 500.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 90%; background-color: var(--color-disaster);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="Relawan Bersatu">
+              <span>Relawan Bersatu</span>
+            </div>
+            <button class="donate-btn" data-campaign="Bantuan Darurat Bencana Alam">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>  
+
+      <!-- Campaign 5 - Infrastruktur -->
+      <div class="donation-card" data-category="infrastructure">
+        <img src="assets/user/campaign/air bersih.webp" alt="Wujudkan Air Bersih untuk Desa Tertinggal"
+          class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-infrastructure);">Infrastruktur</span>
+          <h3>Wujudkan Air Bersih untuk Desa Tertinggal</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 165.000.000</span> terkumpul dari <span>Rp 300.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 55%; background-color: var(--color-infrastructure);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="Air Untuk Semua">
+              <span>Air Untuk Semua</span>
+            </div>
+            <button class="donate-btn" data-campaign="Wujudkan Air Bersih untuk Desa Tertinggal">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 6 - Kemanusiaan -->
+      <div class="donation-card" data-category="humanity">
+        <img
+          src="assets/user/campaign/sembako.jpeg"
+          alt="Sembako Gratis untuk Keluarga Pra-Sejahtera" class="donation-img">
+        <div class="donation-body">
+          <span class="category-badge" style="background-color: var(--color-humanity);">Kemanusiaan</span>
+          <h3>Sembako Gratis untuk Keluarga Pra-Sejahtera</h3>
+          <div class="progress-container">
+            <div class="progress-info">
+              <span>Rp 45.000.000</span> terkumpul dari <span>Rp 150.000.000</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" style="width: 30%; background-color: var(--color-humanity);"></div>
+            </div>
+          </div>
+          <div class="donation-footer">
+            <div class="org">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80"
+                alt="Berbagi Rezeki">
+              <span>Berbagi Rezeki</span>
+            </div>
+            <button class="donate-btn" data-campaign="Sembako Gratis untuk Keluarga Pra-Sejahtera">
+              <i class="fas fa-heart"></i>
+              Donasi
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Kategori Donasi -->
+
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <h2>Hubungi Kami</h2>
+      <p class="contact-subtitle">Punya pertanyaan atau ingin berkolaborasi? Silakan tinggalkan pesan!</p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input type="text" id="name" name="name" required>
+          <div class="error-message" id="nameError">Nama harus diisi</div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+          <div class="error-message" id="emailError">Email harus valid</div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subjek</label>
+          <input type="text" id="subject" name="subject" required>
+          <div class="error-message" id="subjectError">Subjek harus diisi</div>
+        </div>
+        <div class="form-group">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <div class="error-message" id="messageError">Pesan harus diisi</div>
+        </div>
+        <button type="submit" class="submit-btn">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq-section">
+    <div class="faq-container">
+      <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">Bagaimana cara berdonasi di DonasiYuk?</button>
+          <div class="faq-answer">
+            <p>Anda dapat berdonasi dengan memilih campaign yang ingin didukung, lalu klik tombol "Donasi" dan ikuti
+              langkah-langkahnya. Prosesnya mudah, cepat, dan aman.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Apakah donasi saya benar-benar sampai kepada yang membutuhkan?</button>
+          <div class="faq-answer">
+            <p>Ya, kami memastikan transparansi penyaluran dana. Setiap campaign memiliki laporan penggunaan dana yang
+              dapat diakses oleh para donatur.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Metode pembayaran apa saja yang tersedia?</button>
+          <div class="faq-answer">
+            <p>Kami mendukung berbagai metode pembayaran termasuk transfer bank, kartu kredit, e-wallet (GoPay, OVO,
+              Dana), dan gerai retail (Alfamart, Indomaret).</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Bagaimana cara mengajukan campaign donasi?</button>
+          <div class="faq-answer">
+            <p>Anda dapat mengajukan campaign melalui menu "Pengajuan Donasi" di website kami. Tim kami akan meninjau
+              proposal Anda dan menghubungi dalam 1-3 hari kerja.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>DonasiYuk</h3>
+        <p>Platform donasi digital yang menghubungkan para dermawan dengan mereka yang membutuhkan bantuan.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Menu</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+          <li><a href="#semua-campaign"><i class="fas fa-chevron-right"></i> Semua Campaign</a></li>
+          <li><a href="#kategori-donasi"><i class="fas fa-chevron-right"></i> Kategori Donasi</a></li>
+          <li><a href="pengajuanDonasi.html"><i class="fas fa-chevron-right"></i> Pengajuan Donasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Bantuan</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Cara Berdonasi</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Syarat & Ketentuan</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Kontak</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</a></li>
+          <li><a href="mailto:info@donasiyuk.com"><i class="fas fa-envelope"></i> info@donasiyuk.com</a></li>
+          <li><a href="tel:+62123456789"><i class="fas fa-phone"></i> +62 123 456 789</a></li>
+          <li><a href="#"><i class="fas fa-clock"></i> Senin - Jumat: 9:00 - 17:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2023 DonasiYuk. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Donation Modal -->
+  <div class="modal" id="donationModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <div id="modalContent">
+        <h3 class="modal-title" id="modalTitle">Donasi untuk <span id="campaignName"></span></h3>
+        <div class="donation-amounts">
+          <div class="amount-option" data-amount="25000">Rp 25.000</div>
+          <div class="amount-option" data-amount="50000">Rp 50.000</div>
+          <div class="amount-option" data-amount="100000">Rp 100.000</div>
+          <div class="amount-option" data-amount="250000">Rp 250.000</div>
+          <div class="amount-option" data-amount="500000">Rp 500.000</div>
+          <div class="amount-option" data-amount="1000000">Rp 1.000.000</div>
+        </div>
+        <input type="number" class="custom-amount" id="customAmount" placeholder="Jumlah Lainnya (Rp)">
+        <div class="payment-methods">
+          <div class="payment-method selected" data-method="bank">
+            <input type="radio" name="payment" id="bank" checked>
+            <label for="bank">Transfer Bank</label>
+          </div>
+          <div class="payment-method" data-method="credit">
+            <input type="radio" name="payment" id="credit">
+            <label for="credit">Kartu Kredit</label>
+          </div>
+          <div class="payment-method" data-method="ewallet">
+            <input type="radio" name="payment" id="ewallet">
+            <label for="ewallet">E-Wallet</label>
+          </div>
+        </div>
+        <button class="modal-donate-btn" id="confirmDonation">Konfirmasi Donasi</button>
+      </div>
+      <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <h3>Terima Kasih!</h3>
+        <p>Donasi Anda berhasil dikirim. Anda akan menerima email konfirmasi dalam beberapa menit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to top button -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+    // Navbar functionality
+    const hamburger = document.getElementById('hamburger');
+    const navbarMenu = document.getElementById('navbarMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navbarMenu.classList.toggle('show');
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!navbarMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        hamburger.classList.remove('active');
+        navbarMenu.classList.remove('show');
+      }
+    });
+
+    // Carousel functionality
+    const carouselInner = document.getElementById('carouselInner');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicatorsContainer = document.getElementById('indicators');
+
+    let currentSlide = 0;
+    let slideInterval;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+
+    // Create indicators
+    slides.forEach((_, index) => {
+      const indicator = document.createElement('div');
+      indicator.classList.add('indicator');
+      if (index === 0) indicator.classList.add('active');
+      indicator.addEventListener('click', () => goToSlide(index));
+      indicatorsContainer.appendChild(indicator);
+    });
+
+    const indicators = document.querySelectorAll('.indicator');
+
+    // Function to go to specific slide
+    function goToSlide(slideIndex) {
+      currentSlide = slideIndex;
+      updateCarousel();
+    }
+
+    // Function to update carousel
+    function updateCarousel() {
+      carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      // Update indicators
+      indicators.forEach((indicator, index) => {
+        if (index === currentSlide) {
+          indicator.classList.add('active');
+        } else {
+          indicator.classList.remove('active');
+        }
+      });
+    }
+
+    // Next slide function
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    // Previous slide function
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    // Event listeners for buttons
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Auto slide
+    function startAutoSlide() {
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoSlide() {
+      clearInterval(slideInterval);
+    }
+
+    // Start auto slide on load
+    startAutoSlide();
+
+    // Pause auto slide on hover
+    const carousel = document.getElementById('carousel');
+    carousel.addEventListener('mouseenter', stopAutoSlide);
+    carousel.addEventListener('mouseleave', startAutoSlide);
+
+    // Touch support for mobile
+    let startX = 0;
+    let endX = 0;
+
+    carousel.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    carousel.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].clientX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+
+      if (startX - endX > swipeThreshold) {
+        // Swipe left - next slide
+        nextSlide();
+      } else if (endX - startX > swipeThreshold) {
+        // Swipe right - previous slide
+        prevSlide();
+      }
+    }
+
+    // Scroll to top functionality
+    const scrollTopBtn = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('show');
+      } else {
+        scrollTopBtn.classList.remove('show');
+      }
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // User authentication
+    // Ambil data pengguna yang sedang login
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (!currentUser) {
+      // Jika tidak ada sesi login, arahkan ke login
+      alert('Silakan login terlebih dahulu.');
+      window.location.href = 'login.html';
+    } else {
+      const name = currentUser.name; // asumsi field 'name' disimpan saat registrasi
+
+      // Tampilkan nama lengkap
+      document.getElementById('nama-user').textContent = name;
+
+      // Buat inisial: ambil huruf pertama dari setiap kata (maks 2 huruf)
+      const words = name.trim().split(' ');
+      let initials = '';
+      for (let i = 0; i < Math.min(words.length, 2); i++) {
+        if (words[i].length > 0) {
+          initials += words[i][0].toUpperCase();
+        }
+      }
+      // Jika hanya satu kata, ulang huruf pertama (misal: "Daffi" → "DD")
+      if (initials.length === 1) {
+        initials += initials;
+      } else if (initials.length === 0) {
+        initials = '??';
+      }
+
+      document.getElementById('user-initials').textContent = initials;
+    }
+
+    // Fungsi logout
+    function logout() {
+      if (confirm('Apakah Anda yakin ingin logout?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // JavaScript untuk fungsi toggle FAQ
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const faqItem = button.parentNode;
+        const faqAnswer = button.nextElementSibling;
+
+        // Tutup semua FAQ lainnya
+        document.querySelectorAll('.faq-answer').forEach(answer => {
+          if (answer !== faqAnswer) {
+            answer.classList.remove('open');
+            answer.previousElementSibling.classList.remove('active');
+          }
+        });
+
+        // Toggle FAQ yang diklik
+        button.classList.toggle('active');
+        faqAnswer.classList.toggle('open');
+      });
+    });
+
+    // Donation Modal Functionality
+    const donationModal = document.getElementById('donationModal');
+    const closeModal = document.getElementById('closeModal');
+    const campaignName = document.getElementById('campaignName');
+    const amountOptions = document.querySelectorAll('.amount-option');
+    const customAmount = document.getElementById('customAmount');
+    const paymentMethods = document.querySelectorAll('.payment-method');
+    const confirmDonation = document.getElementById('confirmDonation');
+    const modalContent = document.getElementById('modalContent');
+    const successMessage = document.getElementById('successMessage');
+
+    let selectedAmount = 0;
+    let selectedPaymentMethod = 'bank';
+
+    // Open modal when donate button is clicked
+    document.querySelectorAll('.donate-btn, .btn-donate').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // Get campaign name from data attribute
+        const campaign = button.getAttribute('data-campaign') || button.getAttribute('data-category');
+        campaignName.textContent = campaign;
+
+        // Reset modal state
+        selectedAmount = 0;
+        customAmount.value = '';
+        amountOptions.forEach(option => option.classList.remove('selected'));
+        paymentMethods.forEach(method => {
+          if (method.getAttribute('data-method') === 'bank') {
+            method.classList.add('selected');
+          } else {
+            method.classList.remove('selected');
+          }
+        });
+
+        // Show modal
+        donationModal.style.display = 'flex';
+        modalContent.style.display = 'block';
+        successMessage.style.display = 'none';
+      });
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+      donationModal.style.display = 'none';
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', (e) => {
+      if (e.target === donationModal) {
+        donationModal.style.display = 'none';
+      }
+    });
+
+    // Select amount option
+    amountOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        amountOptions.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+        selectedAmount = option.getAttribute('data-amount');
+        customAmount.value = '';
+      });
+    });
+
+    // Handle custom amount input
+    customAmount.addEventListener('input', () => {
+      amountOptions.forEach(opt => opt.classList.remove('selected'));
+      selectedAmount = customAmount.value;
+    });
+
+    // Select payment method
+    paymentMethods.forEach(method => {
+      method.addEventListener('click', () => {
+        paymentMethods.forEach(m => m.classList.remove('selected'));
+        method.classList.add('selected');
+        selectedPaymentMethod = method.getAttribute('data-method');
+      });
+    });
+
+    // Confirm donation
+    confirmDonation.addEventListener('click', () => {
+      if (!selectedAmount || selectedAmount <= 0) {
+        alert('Silakan pilih atau masukkan jumlah donasi.');
+        return;
+      }
+
+      // In a real application, you would process the payment here
+      // For demo purposes, we'll just show a success message
+      modalContent.style.display = 'none';
+      successMessage.style.display = 'block';
+
+      // Close modal after 3 seconds
+      setTimeout(() => {
+        donationModal.style.display = 'none';
+      }, 3000);
+    });
+
+    // Form validation for contact form
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let isValid = true;
+
+      // Validate name
+      const nameInput = document.getElementById('name');
+      const nameError = document.getElementById('nameError');
+      if (!nameInput.value.trim()) {
+        nameInput.parentElement.classList.add('error');
+        nameError.style.display = 'block';
+        isValid = false;
+      } else {
+        nameInput.parentElement.classList.remove('error');
+        nameError.style.display = 'none';
+      }
+
+      // Validate email
+      const emailInput = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailInput.value.trim() || !emailRegex.test(emailInput.value)) {
+        emailInput.parentElement.classList.add('error');
+        emailError.style.display = 'block';
+        isValid = false;
+      } else {
+        emailInput.parentElement.classList.remove('error');
+        emailError.style.display = 'none';
+      }
+
+      // Validate subject
+      const subjectInput = document.getElementById('subject');
+      const subjectError = document.getElementById('subjectError');
+      if (!subjectInput.value.trim()) {
+        subjectInput.parentElement.classList.add('error');
+        subjectError.style.display = 'block';
+        isValid = false;
+      } else {
+        subjectInput.parentElement.classList.remove('error');
+        subjectError.style.display = 'none';
+      }
+
+      // Validate message
+      const messageInput = document.getElementById('message');
+      const messageError = document.getElementById('messageError');
+      if (!messageInput.value.trim()) {
+        messageInput.parentElement.classList.add('error');
+        messageError.style.display = 'block';
+        isValid = false;
+      } else {
+        messageInput.parentElement.classList.remove('error');
+        messageError.style.display = 'none';
+      }
+
+      if (isValid) {
+        // In a real application, you would send the form data to a server here
+        alert('Pesan Anda telah berhasil dikirim!');
+        contactForm.reset();
+      }
+    });
+
+    // Category Filter Functionality
+    const categoryFilters = document.querySelectorAll('.category-filter');
+    const campaignCards = document.querySelectorAll('#semua-campaign .donation-card');
+
+    categoryFilters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        // Remove active class from all filters
+        categoryFilters.forEach(f => f.classList.remove('active'));
+
+        // Add active class to clicked filter
+        filter.classList.add('active');
+
+        const selectedCategory = filter.getAttribute('data-category');
+
+        // Filter campaign cards
+        campaignCards.forEach(card => {
+          if (selectedCategory === 'all' || card.getAttribute('data-category') === selectedCategory) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
